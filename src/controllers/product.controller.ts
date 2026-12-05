@@ -9,7 +9,6 @@ const productController = async (req: IncomingMessage, res: ServerResponse) => {
   const urlParams = url?.split("/");
   const id =
     urlParams && urlParams[1] === "products" ? Number(urlParams[2]) : null;
-  //   console.log(id);
 
   //   get all products
   if (url === "/products" && method === "GET") {
@@ -56,12 +55,10 @@ const productController = async (req: IncomingMessage, res: ServerResponse) => {
   //   post product
   else if (method === "POST" && url === "/products") {
     const body = await bodyParser(req);
-    // console.log(body);
     const newProduct = {
       id: Date.now(),
       ...body,
     };
-    // console.log(newProduct);
 
     const products = productService();
     products.push(newProduct);
@@ -75,10 +72,7 @@ const productController = async (req: IncomingMessage, res: ServerResponse) => {
         data: newProduct,
       }),
     );
-  }
-
-  // edit products via put method
-  else if (method === "PUT" && id !== null) {
+  } else if (method === "PUT" && id !== null) {
     const body = await bodyParser(req);
     const products = productService();
     const index = products.findIndex((p: IProduct) => p.id === id);
